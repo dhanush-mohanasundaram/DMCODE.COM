@@ -1,0 +1,82 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Install dependencies and build DMCode",
+			"type": "shell",
+			"command": "mkdir public && copy \"1.webp\" \"public\\1.webp\" && copy \"2.webp\" \"public\\2.webp\" && copy \"3.webp\" \"public\\3.webp\" && copy \"4.webp\" \"public\\4.webp\" && copy \"5.webp\" \"public\\5.webp\" && copy \"6.webp\" \"public\\6.webp\" && copy \"7.webp\" \"public\\7.webp\" && copy \"8.webp\" \"public\\8.webp\" && copy \"9.webp\" \"public\\9.webp\" && copy \"10.webp\" \"public\\10.webp\" && npm install && npm run build",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Copy assets and build DMCode",
+			"type": "shell",
+			"command": "mkdir -p public && cp 1.webp public/1.webp && cp 2.webp public/2.webp && cp 3.webp public/3.webp && cp 4.webp public/4.webp && cp 5.webp public/5.webp && cp 6.webp public/6.webp && cp 7.webp public/7.webp && cp 8.webp public/8.webp && cp 9.webp public/9.webp && cp 10.webp public/10.webp && npm install && npm run build",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Build and preview DMCode",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Start DMCode preview server",
+			"type": "shell",
+			"command": "npm run dev -- --host 127.0.0.1",
+			"args": [],
+			"isBackground": true
+		},
+		{
+			"label": "Run final production build",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Copy supplied DM logo",
+			"type": "shell",
+			"command": "cp '/c/Users/dhanush/AppData/Roaming/Code/agentSessionData/356b6840-116a-4219-b84f-d47be74558a7/attachments/6843c246-0541-4f34-83c8-338ec04ba021/Pasted Image.png' public/dm-logo.png",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Build DM logo update",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Build email update",
+			"type": "shell",
+			"command": "npm run build",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Check Git repository state",
+			"type": "shell",
+			"command": "git --version && if [ -d .git ]; then git --no-pager status --short --branch && git remote -v; else echo 'NOT_A_GIT_REPOSITORY'; fi",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Check GitHub authentication",
+			"type": "shell",
+			"command": "git ls-remote https://github.com/dhanush-mohanasundaram/DMCODE.COM.git >/dev/null 2>&1 && echo 'REMOTE_REACHABLE' || echo 'REMOTE_UNREACHABLE'; command -v gh >/dev/null 2>&1 && gh auth status || true",
+			"args": [],
+			"isBackground": false
+		},
+		{
+			"label": "Commit and push website",
+			"type": "shell",
+			"command": "git init -b main && git add -A && git -c user.name='Dhanush Mohanasundaram' -c user.email='dmcode.com@gmail.com' commit -m 'Create DMCode website' -m 'Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>' && git remote add origin https://github.com/dhanush-mohanasundaram/DMCODE.COM.git && git push -u origin main",
+			"args": [],
+			"isBackground": false
+		}
+	]
+}
